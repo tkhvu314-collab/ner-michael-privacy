@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הורדת האפליקציה – נר מיכאל</title>
+<style>
+  body { font-family: "Heebo", Arial, sans-serif; background: #0F1A2C; color: #F7EDD6; margin: 0; line-height: 1.7; text-align: center; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 20px; }
+  h1 { color: #E8C468; font-size: 28px; margin: 0 0 6px; }
+  .muted { color: rgba(247,237,214,0.65); font-size: 15px; }
+  .btn { display: block; background: #E8C468; color: #0F1A2C; font-weight: 700; font-size: 20px; text-decoration: none; padding: 16px; border-radius: 14px; margin: 28px 0 10px; }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  ol { text-align: right; padding-right: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: #E8C468; }
+  .box { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 18px; margin-top: 24px; text-align: right; }
+</style>
+</head>
+<body>
+<main>
+  <h1>נר מיכאל</h1>
+  <div class="muted">האפליקציה של בית המדרש: זמני תפילות, זמני היום, הודעות ותשלומים</div>
+
+  <a id="dl" class="btn" aria-disabled="true" href="#">רגע, טוען…</a>
+  <div class="muted" id="ver"></div>
+
+  <div class="box">
+    <strong>איך מתקינים (אנדרואיד):</strong>
+    <ol>
+      <li>לוחצים על הכפתור הצהוב ומחכים שההורדה תסתיים.</li>
+      <li>פותחים את הקובץ שירד (מההתראה למעלה או מתיקיית ההורדות).</li>
+      <li>אם הטלפון שואל על "התקנה ממקור לא ידוע", מאשרים לדפדפן להתקין.</li>
+      <li>לוחצים "התקן". אם מופיעה אזהרה, לוחצים "פרטים נוספים" ואז "התקן בכל זאת".</li>
+      <li>פותחים את האפליקציה ונכנסים עם המייל שלכם.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <strong>יש לכם אייפון?</strong><br>
+    האפליקציה לאייפון בדרך. בינתיים אפשר לפנות לגבאי.
+  </div>
+
+  <p class="muted" style="margin-top:24px">
+    טלפון ישן מאוד וההתקנה נכשלה? <a id="old" href="#">גרסה לטלפונים ישנים</a><br>
+    <a href="../">מדיניות פרטיות</a>
+  </p>
+</main>
+<script>
+  // תמיד הגרסה האחרונה: הקישורים נלקחים מהשרת של האפליקציה.
+  fetch('https://gxtmqyxkxzjxsrtyizlg.supabase.co/storage/v1/object/public/app/latest.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(j => {
+      const dl = document.getElementById('dl');
+      dl.href = j.apks['arm64-v8a'];
+      dl.textContent = 'הורדת האפליקציה';
+      dl.removeAttribute('aria-disabled');
+      document.getElementById('old').href = j.apks['armeabi-v7a'];
+      document.getElementById('ver').textContent = 'גרסה ' + j.build;
+    })
+    .catch(() => { document.getElementById('dl').textContent = 'לא הצלחנו לטעון. נסו לרענן את הדף.'; });
+</script>
+</body>
+</html>
