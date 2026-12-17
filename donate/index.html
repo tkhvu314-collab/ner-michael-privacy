@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרומה לבית מדרש נר מיכאל</title>
+<meta name="description" content="תרומה לבית מדרש נר מיכאל, מושב עלמה. באשראי, ביט, גוגל פיי או אפל פיי.">
+<meta property="og:title" content="תרומה לבית מדרש נר מיכאל">
+<meta property="og:description" content="מרכז רוחני אזורי מרום הגליל. תרמו באשראי, ביט, גוגל פיי או אפל פיי.">
+<meta property="og:image" content="https://tkhvu314-collab.github.io/ner-michael-privacy/donate/bg.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #D4A93A; --goldLight: #F3DB93; --cream: #F7EDD6; --navy: #14233B; --deep: #0D1626; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Heebo, Arial, sans-serif; color: var(--cream); line-height: 1.6;
+    background: var(--deep) url(bg.jpg) top center / 100% auto no-repeat;
+    min-height: 100vh;
+  }
+  @media (min-width: 640px) { body { background-size: 640px auto; } }
+  main { max-width: 520px; margin: 0 auto; padding: min(58vw, 340px) 16px 40px; }
+  .card {
+    background: rgba(20, 35, 59, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 169, 58, 0.35); border-radius: 22px; padding: 22px 20px; margin-bottom: 16px;
+  }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .head img { width: 84px; height: auto; flex: none; }
+  h1 { font-family: "Frank Ruhl Libre", serif; color: var(--goldLight); font-size: 28px; margin: 0; line-height: 1.2; }
+  .sub { color: rgba(247, 237, 214, 0.7); font-size: 15px; margin-top: 4px; }
+  h2 { font-family: "Frank Ruhl Libre", serif; color: var(--goldLight); font-size: 21px; margin: 0 0 12px; }
+  .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .chip {
+    border: 1px solid rgba(212, 169, 58, 0.45); background: rgba(212, 169, 58, 0.08); color: var(--cream);
+    border-radius: 14px; padding: 14px 6px; font: 700 19px Heebo, sans-serif; cursor: pointer;
+  }
+  .chip.on { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  label { display: block; font-size: 14px; color: rgba(247, 237, 214, 0.75); margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(212, 169, 58, 0.35);
+    background: rgba(13, 22, 38, 0.7); color: var(--cream); font: 400 17px Heebo, sans-serif;
+  }
+  input:focus { outline: 2px solid var(--gold); }
+  .btn {
+    display: block; width: 100%; margin-top: 18px; padding: 16px; border: 0; border-radius: 16px;
+    background: linear-gradient(180deg, #E6C25A, var(--gold)); color: var(--navy);
+    font: 700 21px Heebo, sans-serif; cursor: pointer;
+  }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .methods { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .methods span { font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 1px solid rgba(212, 169, 58, 0.3); }
+  .err { color: #FF9A8A; margin-top: 10px; min-height: 1em; font-size: 15px; }
+  .note { text-align: center; font-size: 13px; color: rgba(247, 237, 214, 0.6); margin-top: 12px; }
+  .thanks { text-align: center; }
+  .thanks .big { font-family: "Frank Ruhl Libre", serif; font-size: 32px; color: var(--goldLight); }
+  footer { text-align: center; font-size: 13px; color: rgba(247, 237, 214, 0.55); }
+  footer a { color: var(--goldLight); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card head">
+    <img src="logo.png" alt="לוגו נר מיכאל">
+    <div>
+      <h1>בית מדרש נר מיכאל</h1>
+      <div class="sub">ע״ש מיכאל דדוש ז״ל · מושב עלמה<br>מרכז רוחני אזורי מרום הגליל</div>
+    </div>
+  </div>
+
+  <div class="card thanks" id="thanks" hidden>
+    <div class="big">תודה רבה!</div>
+    <p>התרומה התקבלה. תזכו למצוות!</p>
+    <button class="btn" type="button" onclick="location.href=location.pathname">לתרומה נוספת</button>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <h2>תרומה לבית המדרש</h2>
+    <div class="presets" id="presets">
+      <button type="button" class="chip" data-v="18">18 ₪</button>
+      <button type="button" class="chip on" data-v="36">36 ₪</button>
+      <button type="button" class="chip" data-v="100">100 ₪</button>
+      <button type="button" class="chip" data-v="180">180 ₪</button>
+      <button type="button" class="chip" data-v="360">360 ₪</button>
+      <button type="button" class="chip" data-v="">סכום אחר</button>
+    </div>
+    <div id="customWrap" hidden>
+      <label for="custom">סכום בשקלים</label>
+      <input id="custom" inputmode="decimal" placeholder="לדוגמה 50">
+    </div>
+
+    <label for="name">שם מלא</label>
+    <input id="name" autocomplete="name" required>
+    <label for="email">מייל (לקבלה)</label>
+    <input id="email" type="email" autocomplete="email" dir="ltr" required>
+    <label for="phone">טלפון (לא חובה)</label>
+    <input id="phone" type="tel" autocomplete="tel" dir="ltr">
+
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="submit">לתרומה</button>
+    <div class="methods"><span>אשראי</span><span>ביט</span><span>Google Pay</span><span>Apple Pay</span></div>
+    <div class="note">התשלום בדף המאובטח של קארדקום. פרטי הכרטיס לא עוברים דרכנו.</div>
+  </form>
+
+  <footer>
+    עמותת נר מיכאל ע״ש מיכאל דדוש ז״ל · ע״ר 580297877<br>
+    <a href="../">מדיניות פרטיות</a> · <a href="../download/">האפליקציה של בית המדרש</a>
+  </footer>
+</main>
+<script>
+  const API = 'https://gxtmqyxkxzjxsrtyizlg.supabase.co/functions/v1/public-donation';
+  const $ = (id) => document.getElementById(id);
+  let preset = 36;
+
+  const status = new URLSearchParams(location.search).get('status');
+  if (status === 'success') { $('thanks').hidden = false; $('form').hidden = true; }
+  else if (status === 'failed') { $('err').textContent = 'התרומה לא הושלמה. אפשר לנסות שוב.'; }
+
+  function amountShekels() {
+    if (preset) return preset;
+    const v = parseFloat(($('custom').value || '').replace(',', '.'));
+    return isFinite(v) ? Math.round(v * 100) / 100 : 0;
+  }
+  function refresh() {
+    const a = amountShekels();
+    $('go').textContent = a ? `לתרומה ${a.toLocaleString('he-IL')} ₪` : 'לתרומה';
+  }
+  $('presets').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === b));
+    preset = b.dataset.v ? Number(b.dataset.v) : 0;
+    $('customWrap').hidden = !!preset;
+    if (!preset) $('custom').focus();
+    refresh();
+  });
+  $('custom').addEventListener('input', refresh);
+  refresh();
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('err').textContent = '';
+    const a = amountShekels();
+    const name = $('name').value.trim(), email = $('email').value.trim(), phone = $('phone').value.trim();
+    if (!(a >= 5 && a <= 50000)) return ($('err').textContent = 'אפשר לתרום בין 5 ₪ ל-50,000 ₪');
+    if (name.length < 2) return ($('err').textContent = 'נא לכתוב שם');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ($('err').textContent = 'כתובת המייל לא תקינה');
+    $('go').disabled = true; $('go').textContent = 'רגע…';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: Math.round(a * 100), name, email, phone }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.url) throw new Error(j.error || 'משהו השתבש. נסו שוב.');
+      location.href = j.url;
+    } catch (err) {
+      $('err').textContent = err.message || 'משהו השתבש. נסו שוב.';
+      $('go').disabled = false; refresh();
+    }
+  });
+</script>
+</body>
+</html>
